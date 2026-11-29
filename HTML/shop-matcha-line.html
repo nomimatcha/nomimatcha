@@ -236,11 +236,9 @@ main{display:block}
 /* ---------- scrolling opens a grid in the chosen side; the other side stays squeezed ---------- */
 .v{overflow:hidden}
 @media (min-width:641px){
-.v[data-open=m] .pn.m,.v[data-open=t] .pn.t{flex-grow:100 !important}
-.v[data-open=m] .pn.t,.v[data-open=t] .pn.m{flex-grow:0 !important}
+.v[data-open=m] .pn.m,.v[data-open=t] .pn.t{flex-grow:80 !important}
+.v[data-open=m] .pn.t,.v[data-open=t] .pn.m{flex-grow:20 !important; cursor:pointer}
 }
-/* the chosen side takes the whole screen; the other one leaves completely (back at the top both return) */
-.v[data-open] .pn.sq{visibility:hidden; pointer-events:none; border:0 !important; transition:flex-grow .9s cubic-bezier(.2,.8,.2,1), flex-basis .55s cubic-bezier(.2,.8,.2,1), visibility 0s .9s}
 /* each side is one scroller: the opening screen scrolls up and the products follow, no switch of page */
 .sv{position:absolute; inset:0; overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; overflow-anchor:none; scrollbar-width:thin; scrollbar-color:rgba(26,44,39,.45) transparent}
 .hs{position:relative; height:100%; min-height:560px; background:var(--c)}
@@ -637,11 +635,11 @@ main{display:block}
 .mh{display:none}
 .ct-cards,.cpk{display:none}
 @media (max-width:640px){
-  /* opening: two halves. Tap one and it grows to the whole screen and scrolls; scrolling back to the top returns both */
+  /* opening: two halves. Tap one and it grows and scrolls; the other stays as a small strip at the bottom */
   .pn{min-height:0; transition:flex-basis .55s cubic-bezier(.2,.8,.2,1)}
   .pn.m{order:1} .pn.t{order:2}
   .v[data-open=t] .pn.t{order:1} .v[data-open=t] .pn.m{order:2}
-  .v[data-open] .pn.sq{flex:0 0 0px !important; min-height:0}
+  .v[data-open] .pn.sq{flex:0 0 calc(64px + env(safe-area-inset-bottom)) !important; cursor:pointer; border-top:1.5px solid var(--ink)}
   .pn.sq .sv{visibility:hidden}
   /* the opening split keeps the desktop look: each half plays its video under the colour wash, only the name sits on top */
   .v:not([data-open]) .sv{overflow:hidden; pointer-events:none}
@@ -1424,9 +1422,9 @@ function fill(){ ['m','t'].forEach(function(k){ v.querySelector('.pn.'+k+' .gin'
 fill();
 fbq(); setTimeout(fbCenter,400); setTimeout(fbCenter,1500); if(window.ResizeObserver) new ResizeObserver(fbq).observe(v.querySelector('.pn.m')); window.addEventListener('resize',fbq); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fbq);
 function mob(){return matchMedia('(max-width:640px)').matches}
-var open=null, moved=false, SV={m:v.querySelector('.pn.m .sv'),t:v.querySelector('.pn.t .sv')};
+var open=null, SV={m:v.querySelector('.pn.m .sv'),t:v.querySelector('.pn.t .sv')};
 function setOpen(k){
-  if(open===k) return; open=k; moved=false;
+  if(open===k) return; open=k;
   [].forEach.call(v.querySelectorAll('.pn'),function(p){p.classList.toggle('sq',!!k&&p.getAttribute('data-k')!==k)});
   if(k){ v.setAttribute('data-open',k); v.removeAttribute('data-act'); SV[k==='m'?'t':'m'].scrollTop=0 } else v.removeAttribute('data-open');
   setTimeout(logo,100); setTimeout(logo,800); setTimeout(fbCenter,1000);
@@ -1435,7 +1433,7 @@ function setOpen(k){
 ['m','t'].forEach(function(k){
   SV[k].addEventListener('scroll',function(){
     var s=SV[k].scrollTop;
-    if(s>10){ setOpen(k); moved=true } else if(s<=2&&open===k&&(!mob()||moved)) setOpen(null);
+    if(s>10) setOpen(k); else if(s<=2&&open===k&&!mob()) setOpen(null);
   },{passive:true});
 });
 function toGrid(k){ var sv=SV[k]; sv.scrollTo({top:sv.querySelector('.hs').offsetHeight,behavior:'smooth'}) }
