@@ -1121,6 +1121,8 @@ html body .ct h2{font-size:15vw}
 .ct-cards{gap:1.5px;background:var(--ink);border:1.5px solid var(--ink)}.ctc{display:flex;flex-direction:column;gap:9px;min-width:0;padding:14px 12px 12px;background:var(--paper);color:var(--pc)}.ctc-h{display:flex;align-items:flex-end;gap:10px;min-height:78px;margin-bottom:4px}.ctc .bx{height:76px}.ctc .nm{font-size:18px;line-height:1;padding-bottom:4px}
 .ct .ct-pk{display:none}.ct .ct-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:640px){.ct .ct-cards{grid-template-columns:1fr 1fr}}.ctr{display:flex;flex-direction:column;align-items:flex-start;gap:5px}.ctr b{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}.ctr.pb{flex-direction:row;justify-content:space-between;align-items:baseline}
 .nm-hk.sm{width:18px;height:18px;font-size:11px;border-width:1.2px;flex:none}.ct .ct-rw>*{padding-inline:10px}.ct .ct-hh .nm{font-size:clamp(13px,1.2vw,17px)}.ct .mt{min-width:30px}.cmp3 .full3 th,.cmp3 .full3 td{padding-inline:12px}.ctc .mv{flex-wrap:wrap}</style>
+<style id="nm-tin-cards">/* shop packs are the tins (29 Nov); tools/tin-cards/build.py */
+:root{--tc1:url(media/products/tin-card-chiyogi.webp);--tc2:url(media/products/tin-card-zuiho.webp);--tc3:url(media/products/tin-card-soho.webp);--tc4:url(media/products/tin-card-ryuun.webp);--tc5:url(media/products/tin-card-ikuyo.webp);--tc6:url(media/products/tin-card-asahi.webp);}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1209,7 +1211,7 @@ var D={
     pa:'We import ceremonial matcha straight from tea farms in Aichi, Japan. No middlemen, so every tin names its farm and its harvest. Choose usucha for a thin, frothy bowl, or koicha for a thick, glossy one.',
     cats:[['all','All',''],['u','Usucha','薄茶'],['k','Koicha','濃茶'],['s','Sets','セット']],
     items:NMCAT.shop().concat([
-     {n:'Tasting trio',kj:'飲み比べ',tr:'Side by side',st:4,ty:'s',c:'matcha',boxes:[1,2,3],pic:'media/products/set-trio.webp',price:249,size:'3 × 20 g',bd:'Best value',d:'Three matchas, one bowl each. Find your favourite side by side.'},
+     {n:'Tasting trio',kj:'飲み比べ',tr:'Side by side',st:4,ty:'s',c:'matcha',boxes:[1,2,3],pic:'media/products/set-trio-tins.webp',price:249,size:'3 × 20 g',bd:'Best value',d:'Three matchas, one bowl each. Find your favourite side by side.'},
      {n:'Starter ritual set',kj:'入門',tr:'The first bowl',st:3,ty:'s',c:'indigo',boxes:[1],tools:['chasen','chawan'],price:329,size:'Set',bd:'Gift',d:'One matcha, a bamboo whisk and a bowl. Everything for the first bowl.'}
     ]),
     secs:[['u','Usucha','薄茶','Thin tea, whisked light and frothy. The everyday bowl and the base for lattes.'],['k','Koicha','濃茶','Thick tea, kneaded into a glossy paste. Deep and sweet, made for slow moments.'],['s','Sets','セット','Start with a tasting trio, or give someone their first bowl.']]},
@@ -1236,9 +1238,9 @@ var TYN={u:'薄茶 Usucha',k:'濃茶 Koicha',s:'セット Set'};
 function tag(p,k){ if(k==='m'){var kc=p.ty==='k'; return '<span class="ty'+(kc?' k':'')+'"><b class="jp">'+TYN[p.ty].split(' ')[0]+'</b>'+TYN[p.ty].split(' ')[1]+'</span>'} return '<span class="ty"><b class="jp">'+p.kj+'</b></span>' }
 function vis(p){
   if(p.ph) return '<i class="ph" style="background-image:url(media/accessories/'+p.ph+'.jpg)" role="img" aria-label="'+p.tr+'"></i>';
-  if(p.box) return '<i class="bx" style="--img:var(--b'+p.box+')"></i>';
+  if(p.box) return '<i class="bx" style="--img:var(--tc'+p.box+')"></i>';
   if(p.pic) return '<i class="setpic" style="background-image:url('+p.pic+')"></i>';
-  if(p.boxes) return '<div class="bxs'+(p.tools?' kit':'')+'">'+p.boxes.map(function(b){return '<i class="bx" style="--img:var(--b'+b+')"></i>'}).join('')+(p.tools||[]).map(icon).join('')+'</div>';
+  if(p.boxes) return '<div class="bxs'+(p.tools?' kit':'')+'">'+p.boxes.map(function(b){return '<i class="bx" style="--img:var(--tc'+b+')"></i>'}).join('')+(p.tools||[]).map(icon).join('')+'</div>';
   return icon(p.ic);
 }
 function ids(p){return p.box?String(p.box):(p.boxes||[]).join(',')}
@@ -1312,7 +1314,7 @@ function cdisp(p,a){
   return a[3](p);
 }
 function cells5(v){return [1,2,3,4,5].map(function(k){return '<i'+(k<=v?' class="on"':'')+'></i>'}).join('')}
-function cbx(n){return '<i class="bx" style="--img:var(--b'+n+')"></i>'}
+function cbx(n){return '<i class="bx" style="--img:var(--tc'+n+')"></i>'}
 function cbyId(id){return CP.filter(function(p){return p.id===id})[0]}
 function chead(){return '<div class="sh"><div><p class="chd"><b>NM 05</b><span class="jp">比較</span><span>Compare</span></p><h2 class="it">Compare Our Matcha</h2><p>Every matcha on the line, side by side.</p></div></div>'}
 
@@ -1464,6 +1466,15 @@ function barSet(p){endbar.style.width=(Math.min(1,p)*100)+'%'; endbar.classList.
       if(END.acc>=NEED*.5){ END.acc=0; barSet(0); window.scrollTo({top:document.documentElement.scrollHeight-innerHeight,behavior:'smooth'}); ty=null } }
   },{passive:false});
   sv.addEventListener('touchend',function(){ty=null; barSet(0)});
+  /* phones: the strip of the other side never moves the page down. The footer is reached only by scrolling
+     inside the open page itself; once it is showing, a swipe back down on the strip still returns. */
+  var pn=sv.parentNode, sy=null;
+  pn.addEventListener('touchstart',function(e){ sy=mob()&&pn.classList.contains('sq')?e.touches[0].clientY:null },{passive:true});
+  pn.addEventListener('touchmove',function(e){
+    if(sy===null) return; var y=e.touches[0].clientY, dy=sy-y; sy=y;
+    e.preventDefault(); if(dy<0&&window.scrollY>0) window.scrollBy({top:dy,behavior:'instant'});
+  },{passive:false});
+  pn.addEventListener('touchend',function(){ sy=null });
 });
 var cartN=0;
 document.addEventListener('click',function(e){

@@ -150,9 +150,10 @@ var TY={ u:{en:'Usucha',he:'אוסוצ׳ה',jp:'薄茶'}, k:{en:'Koicha',he:'ק�
     '.pc .im .bx::after{content:"";position:absolute;inset:0 -60% -20% -60%;pointer-events:none}';
   for(var n=1;n<=6;n++){
     var k=n>4;
-    /* home: painted from the picture area of the tile */
-    css+='.ff-th:nth-child('+n+') .ff-ta{background:url(media/products/box-shadow-'+n+'-home.webp) no-repeat '+
-           (k?'23.89% 114.3% / 156.67% 41%':'26.67% 116.5% / 166.15% 43.44%')+';background-origin:content-box}';
+    /* home: the tins' own floor shadow, painted from the picture area of the tile (tools/tin-cards/build.py) */
+    css+='.ff-th:nth-child('+n+') .ff-ta{background:url(media/products/tin-shadow-'+n+'-home.webp) no-repeat 50% 0 / 220% 120%;background-origin:content-box}';
+    /* shop tins and sets: the same layer as for the cartons, its own picture */
+    css+='.pc .im .bx[style*="--tc'+n+')"]::after{background:url(media/products/tin-shadow-'+n+'.webp) no-repeat 0 0 / 100% 100%}';
     /* shop cards and sets: a layer around each box (the box itself is punched out of the shadow picture) */
     css+='.pc .im .bx[style*="--b'+n+')"]::after{background:url(media/products/box-shadow-'+n+'.webp) no-repeat '+
            (k?'73.36% 85.35% / 71.21% 34.17%':'78.66% 86.06% / 75.52% 36.2%')+'}';
