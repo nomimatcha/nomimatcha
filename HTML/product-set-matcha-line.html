@@ -895,7 +895,7 @@ html.still #cxo .cx-pn{transition:none}
 .vz.set .sq>i{position:absolute; display:block; z-index:var(--z,2); animation:setIn .6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes setIn{from{opacity:0}to{opacity:1}}
 .s-bx{left:calc(var(--x)*1%); bottom:calc(var(--y)*1%); height:calc(var(--h)*1%); aspect-ratio:975/1242; background:var(--b) center/contain no-repeat; transform:translateX(-50%) rotate(calc(var(--r)*1deg))}
-.s-set{left:4%; right:4%; top:15.5%; aspect-ratio:960/720; background:url(media/products/set-trio.webp) center / contain no-repeat}
+.s-set{left:4%; right:4%; top:15.5%; aspect-ratio:960/720; background:url(media/products/set-trio-tins.webp) center / contain no-repeat}
 .s-tn{left:calc(var(--x)*1%); bottom:calc(var(--y)*1%); height:calc(var(--h)*1%); aspect-ratio:1474/2000; background:var(--t) center/contain no-repeat; transform:translateX(-50%) rotate(calc(var(--r)*1deg))}
 .vz.set .sq>.s-sh{z-index:1; left:calc(var(--x)*1%); bottom:calc(var(--y)*1%); width:calc(var(--w)*1%); height:5%; border-radius:50%; background:rgba(26,44,39,.34); filter:blur(7px); transform:translateX(-50%)}
 .s-ph{width:calc(var(--pw)*var(--k)*1cqw); aspect-ratio:700/875; left:calc((var(--cx) - (50 - var(--pl))*var(--k))*1cqw); top:calc((var(--cy) - (50 - var(--pt))*var(--k))*1cqw); background:var(--img) center/100% 100% no-repeat; mix-blend-mode:multiply}
@@ -1175,11 +1175,11 @@ function vzItems(p,view){
     return hpi(50,-8,98);
   }
   if(view===1) return shd(25,28,6)+bxi(1,25,14,66,-7,2)+phi('chawan',57,68,.5,3)+phi('chasen',83,60,.5,3)+phi('chashaku',54,87,.36,4);
-  if(view===2) return shd(36,30,6)+shd(66,26,5)+bxi(1,36,14,74,-8,2)+tni('c',66,12,58,8,3);
+  if(view===2) return bxi(1,50,12,76,0,2);
   return phi('chawan',32,60,.78,3)+phi('chasen',72,54,.72,3)+phi('chashaku',52,86,.44,4);
 }
 /* [left, top, size] of each composition, in % of the window, so the packs are centred and never cut */
-var FIT={trio2:[-0.18,2.1,95.8],starter1:[10.95,-2.6,87.7],starter2:[5.55,0,100],starter3:[6.3,-15.1,99.3]};
+var FIT={trio2:[-0.18,2.1,95.8],starter1:[10.95,-2.6,87.7],starter2:[0,0,100],starter3:[6.3,-15.1,99.3]};
 function vzInner(p,view){var f=FIT[(p.id==='trio'?'trio':'starter')+view];
   return '<div class="sq'+(f?' fit" style="--fl:'+f[0]+';--ft:'+f[1]+';--fs:'+f[2]:'')+'">'+vzItems(p,view)+'</div>'}
 function vz(p,view,big){return '<div class="vz set'+(big?' big':'')+'" data-view="'+view+'">'+vzInner(p,view)+'</div>'}

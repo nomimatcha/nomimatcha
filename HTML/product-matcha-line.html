@@ -1068,7 +1068,7 @@ function sel(p){var c=NMCAT.find(p.n);return c&&c.selectedBy?'<p class="sel"><sp
 function kj1(p){return '<p class="kj1"><span class="jp" style="color:var(--pc)">'+p.kj+'</span><span>'+p.tr+'</span></p>'}
 function notes(p,lab){return (lab?'<p class="notes-l">Tasting notes</p>':'')+'<ul class="notes">'+p.notes.map(function(n){return '<li>'+NMCAT.mark(n)+'</li>'}).join('')+'</ul>'}
 function vz(p,view,big){return '<div class="vz'+(big?' big':'')+(p.tin?'':' nt')+'" data-view="'+view+'" style="--b:var(--b'+p.box+'); --s:var(--ps'+p.st+')'+(p.tin?'; --t:var(--tin-'+p.tin+')':'')+'"><span class="shb"></span>'+(p.tin?'<span class="sht"></span>':'')+'<span class="bxi"></span>'+(p.tin?'<span class="tn"></span>':'')+'<span class="hp"></span><span class="stp"></span></div>'}
-var GL=['Packs','Powder','Stamp'];
+var GL=['Tin','Powder','Stamp'];
 function gal(p){return '<div class="th">'+GL.map(function(l,i){return '<button type="button" class="gb" data-g="'+(i+1)+'" aria-label="Show '+l+'">'+vz(p,i+1)+'<em>'+l+'</em></button>'}).join('')+'</div>'}
 function galTxt(){return GL.map(function(l,i){return '<button type="button" class="gb" data-g="'+(i+1)+'">'+l+'</button>'}).join('')}
 
