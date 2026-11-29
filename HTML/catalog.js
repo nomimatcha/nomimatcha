@@ -150,19 +150,15 @@ var TY={ u:{en:'Usucha',he:'אוסוצ׳ה',jp:'薄茶'}, k:{en:'Koicha',he:'ק�
    x from -60% to 160% of the picture, y to 120%. Only symmetric insets: he.js mirrors left/right for Hebrew. */
 (function(){
   var around='content:"";position:absolute;inset:0 -60% -20% -60%;pointer-events:none';
-  var css='.pc .bxs .bx{position:relative}.pc .im .bx::after,.vz .bxi::after,.vz.set .s-bx::after{'+around+'}'+
-    /* product pictures: one tin standing upright in the middle (it used to be a carton and a tin) */
-    '.vz .tn,.vz .shb,.vz .sht,.vz.set .s-sh{display:none!important}'+
-    '.vz .bxi,.vz.nt .bxi{inset-inline-start:auto!important;left:50%!important;right:auto!important;bottom:12%!important;height:76%!important;transform:translateX(-50%)!important}'+
-    '.vz[data-view="2"] .bxi{transform:translate(-50%,16%)!important}'+
-    '.ot .vz .bxi{bottom:4%!important;height:88%!important}.ot .vz .bxi::after{display:none}'+
-    '.vz.set .s-bx{transform:translateX(-50%)!important}';
+  var css='.pc .bxs .bx{position:relative}.pc .im .bx::after,.vz.set .s-bx::after{'+around+'}'+
+    /* set pictures: the tin has its own shadow and stands upright */
+    '.vz.set .s-sh{display:none!important}.vz.set .s-bx{transform:translateX(-50%)!important}';
   for(var n=1;n<=6;n++){
     var sh='background:url(media/products/tin-shadow-'+n+'.webp) no-repeat 0 0 / 100% 100%';
     /* home tiles: painted from the picture area of the tile */
     css+='.ff-th:nth-child('+n+') .ff-ta{background:url(media/products/tin-shadow-'+n+'-home.webp) no-repeat 50% 0 / 220% 120%;background-origin:content-box}';
     css+='.pc .im .bx[style*="--tc'+n+')"]::after,.pc .im .bx[style*="--b'+n+')"]::after,'+
-         '.vz[style*="var(--b'+n+')"] .bxi::after,.vz.set .s-bx[style*="var(--b'+n+')"]::after{'+sh+'}';
+         '.vz.set .s-bx[style*="var(--b'+n+')"]::after{'+sh+'}';
   }
   /* home tiles are white at rest, the picked one too (its coloured name bar marks it); cream only on hover */
   css+='.ff-band .ff-th,.ff-band .ff-th.on{background:var(--paper)}.ff-band .ff-th:hover{background:var(--paper-muted)}';
