@@ -60,7 +60,6 @@ h1,h2,h3,h4{font-weight:500;letter-spacing:-.02em;line-height:1}
 .ch .back{display:inline-flex;align-items:center;gap:10px;height:36px;padding-inline:16px;background:var(--ink);color:var(--paper);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:background-color .15s}
 .ch .back:hover{background:var(--red)}
 .ch .back .ic{transform:scaleX(-1)}
-:dir(rtl) .ch .back .ic{transform:none}
 
 /* ---------- two columns: the form, then the order on a tinted side ---------- */
 .co{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);border-top:var(--ln) solid var(--ink)}
@@ -550,7 +549,7 @@ html body .fin .body h2{font-size:15.38vw}
           </div>
           <div class="pm" data-pm="paypal">
             <label class="opt"><input type="radio" name="pm" value="paypal"><span class="rd"></span><span class="tx"><b>PayPal</b></span></label>
-            <div class="pm-b"><p class="note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg><span data-t="ppN">After you press pay, you go to PayPal to finish. We take you back here when it is done.</span></p></div>
+            <div class="pm-b"><p class="note"><svg class="ic arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg><span data-t="ppN">After you press pay, you go to PayPal to finish. We take you back here when it is done.</span></p></div>
           </div>
           <div class="pm" data-pm="bit">
             <label class="opt"><input type="radio" name="pm" value="bit"><span class="rd"></span><span class="tx"><b>Bit</b></span></label>
@@ -580,7 +579,7 @@ html body .fin .body h2{font-size:15.38vw}
           <div class="fail-a"><button type="button" id="failCard" data-t="failCard">Check card details</button><button type="button" id="failAlt" data-t="failAlt">Pay another way</button></div>
         </div>
         <p class="sobl" id="sobl" role="alert"></p>
-        <button type="submit" class="pay" id="pay"><span class="lb"><span><span class="t"><span data-t="pay">Pay now</span><span class="jp">お支払い</span></span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="amt nm" id="payAmt">₪0</span></span><span class="ar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></span></button>
+        <button type="submit" class="pay" id="pay"><span class="lb"><span><span class="t"><span data-t="pay">Pay now</span><span class="jp">お支払い</span></span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></span><span class="amt nm" id="payAmt">₪0</span></span><span class="ar"><svg class="ic arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></span></button>
         <p class="sec-note"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span data-t="secN">Card details travel encrypted and are never stored on our site.</span></p>
       </div>
     </form>
@@ -632,7 +631,7 @@ html body .fin .body h2{font-size:15.38vw}
         <li><span class="tag">04 · <span data-t="s4t">Door</span></span><b data-t="s4">It arrives</b><span id="s4d"></span></li>
       </ol>
       <table class="led"><thead><tr><th data-t="fWhat">What</th><th data-t="fDet">Details</th></tr></thead><tbody id="fRows"></tbody></table>
-      <div class="acts"><a class="btn" id="fTrack" href="order-tracking-matcha-line.html" data-t="fTrack">Track this order</a><a class="btn out" href="shop-matcha-line.html"><span data-t="fKeep">Keep shopping</span><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></a><a class="btn out" href="shipping-returns-matcha-line.html" data-t="fShip">Shipping &amp; returns</a><a class="btn out" id="fAcct" href="signin-matcha-line.html?mode=up&next=shop-matcha-line.html" data-t="fAcct">Create an account</a></div>
+      <div class="acts"><a class="btn" id="fTrack" href="order-tracking-matcha-line.html" data-t="fTrack">Track this order</a><a class="btn out" href="shop-matcha-line.html"><span data-t="fKeep">Keep shopping</span><svg class="ic s arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6l6 6-6 6"/></svg></a><a class="btn out" href="shipping-returns-matcha-line.html" data-t="fShip">Shipping &amp; returns</a><a class="btn out" id="fAcct" href="signin-matcha-line.html?mode=up&next=shop-matcha-line.html" data-t="fAcct">Create an account</a></div>
     </div>
   </div>
 </section>
